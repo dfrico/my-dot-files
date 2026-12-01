@@ -256,3 +256,4 @@ zrebuild() {
 # echo "Shell initialized in ${TIMETOTAL}ms"
 # rm -f zsh.log; zprof > zsh.log
 
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion

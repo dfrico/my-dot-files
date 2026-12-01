@@ -26,10 +26,9 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      -- colorscheme = "carbonfox",
-      -- colorscheme = "dawnfox",
-      -- colorscheme = "catppuccin-macchiato", -- catppuccin-latte, catppuccin-frappe, catppuccin-macchiato, catppuccin-mocha
-      -- colorscheme = "catppuccin-latte",
+      -- Follows the terminal's light/dark background: latte when light, mocha when dark.
+      -- A flavour suffix (e.g. "catppuccin-latte") would pin it and disable the sync.
+      colorscheme = "catppuccin-nvim",
     },
   },
 }
