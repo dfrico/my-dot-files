@@ -215,7 +215,7 @@ export PATH="$HOME/.local/bin:$PATH"
 # nvm
 export NVM_DIR="$HOME/.nvm"
 
-_nvm_lazy_load() {
+nvm_lazy_load() {
   # prevent recursion
   unset -f nvm node npm npx corepack pnpm yarn 2>/dev/null
 
@@ -229,15 +229,16 @@ _nvm_lazy_load() {
   # optional: load completion only now (can be slow; skip if you care about latency)
   # [[ -s ${HOMEBREW_PREFIX:-/opt/homebrew}/opt/nvm/etc/bash_completion.d/nvm ]] && \
   #   . ${HOMEBREW_PREFIX:-/opt/homebrew}/opt/nvm/etc/bash_completion.d/nvm
+  return 0
 }
 
-nvm()      { _nvm_lazy_load; nvm "$@"; }
-node()     { _nvm_lazy_load; node "$@"; }
-npm()      { _nvm_lazy_load; npm "$@"; }
-npx()      { _nvm_lazy_load; npx "$@"; }
-corepack() { _nvm_lazy_load; corepack "$@"; }
-yarn()     { _nvm_lazy_load; yarn "$@"; }
-pnpm()     { _nvm_lazy_load; pnpm "$@"; }
+nvm()      { nvm_lazy_load || return; nvm "$@"; }
+node()     { nvm_lazy_load || return; node "$@"; }
+npm()      { nvm_lazy_load || return; npm "$@"; }
+npx()      { nvm_lazy_load || return; npx "$@"; }
+corepack() { nvm_lazy_load || return; corepack "$@"; }
+yarn()     { nvm_lazy_load || return; yarn "$@"; }
+pnpm()     { nvm_lazy_load || return; pnpm "$@"; }
 
 
 # ========= Optional: on-demand byte-compilation =========
